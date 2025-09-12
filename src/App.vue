@@ -1,8 +1,3 @@
-<script setup>
-import Navbar from './components/layout/Navbar.vue'
-import Footer from './components/layout/Footer.vue'
-</script>
-
 <template>
   <div>
     <!-- <Navbar /> -->
@@ -10,5 +5,11 @@ import Footer from './components/layout/Footer.vue'
     <!-- <Footer /> -->
   </div>
 </template>
+
+<script setup>
+import Navbar from './components/layout/Navbar.vue'
+import Footer from './components/layout/Footer.vue'
+</script>
+
 
 <style scoped></style>
