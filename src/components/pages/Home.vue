@@ -21,11 +21,7 @@
                 @click="addToCart(product)"
               >
                 <!-- inline cart icon (SVG) -->
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M6 6h15l-1.5 9h-11L6 6z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="10" cy="20" r="1" fill="currentColor"/>
-                  <circle cx="18" cy="20" r="1" fill="currentColor"/>
-                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" fill="none" viewBox="0 0 21 20"><g fill="#C73B0F" clip-path="url(#a)"><path d="M6.583 18.75a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.334 18.75a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM3.446 1.752a.625.625 0 0 0-.613-.502h-2.5V2.5h1.988l2.4 11.998a.625.625 0 0 0 .612.502h11.25v-1.25H5.847l-.5-2.5h11.238a.625.625 0 0 0 .61-.49l1.417-6.385h-1.28L16.083 10H5.096l-1.65-8.248Z"/><path d="M11.584 3.75v-2.5h-1.25v2.5h-2.5V5h2.5v2.5h1.25V5h2.5V3.75h-2.5Z"/></g><defs><clipPath id="a"><path fill="#fff" d="M.333 0h20v20h-20z"/></clipPath></defs></svg>
                 <span>Add to Cart</span>
               </button>
 
@@ -140,8 +136,8 @@ function getQty(id) {
 
 /* product card */
 .product-card {
-  position: relative;          /* important for overlay */
-  border: 1px solid hsl(14, 25%, 90%);
+  position: relative;
+  border: none;              /* شيلت البوردر */
   border-radius: 10px;
   overflow: hidden;
   background: #fff;
@@ -216,20 +212,20 @@ function getQty(id) {
 }
 /* title and price */
 .product-title {
-  margin-top: 8px; 
+   margin-bottom: 4px;
   font-size: 16px;
   font-weight: 600;
-  text-align: center;
+  text-align: start;
 }
 .product-price {
-  text-align: center;
-  color: hsl(12, 20%, 44%);
+  text-align: start;
+  color: hsl(14, 86%, 42%);
   margin-top: 6px;
 }
 .category {
   font-size: 14px;
   color: hsl(12, 20%, 44%);
-  margin-top: 8px;
+  margin-top: 18px;
   margin-bottom: 4px;
   text-align: start;
 }
@@ -237,5 +233,93 @@ function getQty(id) {
 .card-body {
   text-align: start;
 }
+
+
+
+/* ====== Responsive ====== */
+
+/* Small devices: phones (320px - 576px) */
+@media (max-width: 575.98px) {
+  .products {
+    grid-template-columns: 1fr; /* عمود واحد */
+    gap: 12px;
+  }
+
+  .product-img {
+    height: 180px;
+  }
+
+  .overlay {
+    bottom: 90px;
+    width: 90%;
+  }
+
+  .product-title {
+    font-size: 14px;
+  }
+
+  .product-price, .category {
+    font-size: 12px;
+  }
+
+  .add-btn, .qty-controls {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+}
+
+/* Medium devices: tablets (576px - 768px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr); /* عمودين */
+    gap: 16px;
+  }
+
+  .product-img {
+    height: 180px;
+  }
+
+  .overlay {
+    bottom: 100px;
+    width: 85%;
+  }
+}
+
+/* Large devices: laptops (768px - 992px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .product-img {
+    height: 200px;
+  }
+
+  .overlay {
+    bottom: 110px;
+    width: 80%;
+  }
+}
+
+/* Extra large devices: desktops (992px - 1440px) */
+@media (min-width: 992px) and (max-width: 1439.98px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .product-img {
+    height: 200px;
+  }
+
+  .overlay {
+    bottom: 106px;
+    width: 80%;
+  }
+}
+
+
+
 
 </style>
